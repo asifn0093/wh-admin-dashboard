@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WH Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+
+      <!-- ASIDE / SIDEBAR -->
+      <aside id="sidebar">
+        <div class="top">
+          <div class="logo">
+            <div class="logo-icon"><span class="material-symbols-sharp">dashboard</span></div>
+            <h2>WH<span class="accent">Pro</span></h2>
+          </div>
+          <div class="close" id="close-btn">
+            <span class="material-symbols-sharp">close</span>
+          </div>
+        </div>
+
+        <div class="sidebar">
+          <a href="" class="active">
+            <span class="material-symbols-sharp">grid_view</span>
+            <h3>Dashboard</h3>
+          </a>
+          <a href="">
+            <span class="material-symbols-sharp">person_outline</span>
+            <h3>Customers</h3>
+          </a>
+          <a href="">
+            <span class="material-symbols-sharp">insights</span>
+            <h3>Analytics</h3>
+          </a>
+          <a href="" class="has-badge">
+            <span class="material-symbols-sharp">mail_outline</span>
+            <h3>Messages</h3>
+            <span class="msg_count">15</span>
+          </a>
+          <a href="">
+            <span class="material-symbols-sharp">receipt_long</span>
+            <h3>Products</h3>
+          </a>
+          <a href="">
+            <span class="material-symbols-sharp">report_gmailerrorred</span>
+            <h3>Reports</h3>
+          </a>
+          <a href="">
+            <span class="material-symbols-sharp">settings</span>
+            <h3>Settings</h3>
+          </a>
+          <a href="">
+            <span class="material-symbols-sharp">add_circle</span>
+            <h3>Add Products</h3>
+          </a>
+          <a href="" class="logout-link">
+            <span class="material-symbols-sharp">logout</span>
+            <h3>Logout</h3>
+          </a>
+        </div>
+      </aside>
+
+      <!-- TOP BAR (extracted so it always renders first on mobile) -->
+      <header class="topbar">
+        <button id="menu_bar" aria-label="Open menu">
+          <span class="material-symbols-sharp">menu</span>
+        </button>
+
+        <div class="header-search">
+          <span class="material-symbols-sharp">search</span>
+          <input type="text" placeholder="Search anything..." />
+        </div>
+
+        <div class="header-actions">
+          <div class="notification-wrap" id="notif-wrap">
+            <button class="icon-btn" id="notif-btn" aria-label="Notifications">
+              <span class="material-symbols-sharp">notifications</span>
+              <span class="notif-badge">4</span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button class="mark-read" id="mark-all-read">Mark all read</button>
+              </div>
+              <div class="notif-item unread">
+                <span class="notif-dot"></span>
+                <div>
+                  <p>New order #ORD-8822 placed</p>
+                  <small>2 min ago</small>
+                </div>
+              </div>
+              <div class="notif-item unread">
+                <span class="notif-dot"></span>
+                <div>
+                  <p>Payment confirmed for #ORD-8819</p>
+                  <small>14 min ago</small>
+                </div>
+              </div>
+              <div class="notif-item unread">
+                <span class="notif-dot"></span>
+                <div>
+                  <p>Stock low: USB-C Hub Pro (3 left)</p>
+                  <small>1 hr ago</small>
+                </div>
+              </div>
+              <div class="notif-item unread">
+                <span class="notif-dot"></span>
+                <div>
+                  <p>New customer review received</p>
+                  <small>3 hr ago</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="theme-toggler" id="theme-toggler">
+                <span class="material-symbols-sharp active">light_mode</span>
+                <span class="material-symbols-sharp">Dark_mode</span>
+          </div>
+
+          <div class="profile">
+            <div class="avatar" aria-label="Asif — Admin">AS</div>
+            <div class="info">
+              <p><b>Asif</b></p>
+              <small>Admin</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main>
+        <div class="main-header">
+          <div class="main-title">
+            <h1>Dashboard</h1>
+            <p class="subtitle">Welcome back, <strong>Asif</strong> — here's what's happening today.</p>
+          </div>
+          <div class="date">
+            <span class="material-symbols-sharp">calendar_today</span>
+            <input type="date" id="date-input" />
+          </div>
+        </div>
+
+        <!-- INSIGHTS CARDS -->
+        <div class="insights">
+          <div class="sales">
+            <div class="card-header">
+              <span class="material-symbols-sharp icon-bg sales-icon">local_mall</span>
+              <div class="card-trend positive">
+                <span class="material-symbols-sharp">trending_up</span>
+                +12%
+              </div>
+            </div>
+            <div class="middle">
+              <div class="left">
+                <h3>Total Sales</h3>
+                <h1>$25,024</h1>
+              </div>
+              <div class="progress" data-percent="80">
+                <svg viewBox="0 0 90 90">
+                  <circle class="bg-ring" cx="45" cy="45" r="35"></circle>
+                  <circle class="progress-ring" cx="45" cy="45" r="35"></circle>
+                </svg>
+                <div class="number"><p>80%</p></div>
+              </div>
+            </div>
+            <small class="card-footer"><span class="material-symbols-sharp">schedule</span> Last 24 hours</small>
+          </div>
+
+          <div class="expenses">
+            <div class="card-header">
+              <span class="material-symbols-sharp icon-bg expenses-icon">credit_card</span>
+              <div class="card-trend negative">
+                <span class="material-symbols-sharp">trending_down</span>
+                -5%
+              </div>
+            </div>
+            <div class="middle">
+              <div class="left">
+                <h3>Total Expenses</h3>
+                <h1>$15,024</h1>
+              </div>
+              <div class="progress" data-percent="60">
+                <svg viewBox="0 0 90 90">
+                  <circle class="bg-ring" cx="45" cy="45" r="35"></circle>
+                  <circle class="progress-ring" cx="45" cy="45" r="35"></circle>
+                </svg>
+                <div class="number"><p>60%</p></div>
+              </div>
+            </div>
+            <small class="card-footer"><span class="material-symbols-sharp">schedule</span> Last 24 hours</small>
+          </div>
+
+          <div class="income">
+            <div class="card-header">
+              <span class="material-symbols-sharp icon-bg income-icon">attach_money</span>
+              <div class="card-trend positive">
+                <span class="material-symbols-sharp">trending_up</span>
+                +8%
+              </div>
+            </div>
+            <div class="middle">
+              <div class="left">
+                <h3>Total Income</h3>
+                <h1>$10,024</h1>
+              </div>
+              <div class="progress" data-percent="40">
+                <svg viewBox="0 0 90 90">
+                  <circle class="bg-ring" cx="45" cy="45" r="35"></circle>
+                  <circle class="progress-ring" cx="45" cy="45" r="35"></circle>
+                </svg>
+                <div class="number"><p>40%</p></div>
+              </div>
+            </div>
+            <small class="card-footer"><span class="material-symbols-sharp">schedule</span> Last 24 hours</small>
+          </div>
+        </div>
+
+        <!-- REVENUE CHART -->
+        <div class="chart-section">
+          <div class="chart-header">
+            <div>
+              <h2>Revenue Overview</h2>
+              <p class="chart-subtitle">Weekly performance across all channels</p>
+            </div>
+            <div class="chart-controls">
+              <button class="chart-btn active" data-period="weekly">Weekly</button>
+              <button class="chart-btn" data-period="monthly">Monthly</button>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+
+        <!-- RECENT ORDERS -->
+        <div class="recent_orders">
+          <div class="orders-header">
+            <h2>Recent Orders</h2>
+            <div class="orders-actions">
+              <div class="search-box">
+                <span class="material-symbols-sharp">search</span>
+                <input type="text" id="order-search" placeholder="Search orders..." />
+              </div>
+              <button class="export-btn">
+                <span class="material-symbols-sharp">download</span>
+                Export
+              </button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table id="orders-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-col="0">Product Name <span class="sort-icon">↕</span></th>
+                  <th class="sortable" data-col="1">Order ID <span class="sort-icon">↕</span></th>
+                  <th class="sortable" data-col="2">Amount <span class="sort-icon">↕</span></th>
+                  <th class="sortable" data-col="3">Status <span class="sort-icon">↕</span></th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="product-cell"><span class="product-dot p-blue"></span>USB-C Hub Pro</div></td>
+                  <td>#ORD-8821</td>
+                  <td>$89.99</td>
+                  <td><span class="status-badge pending">Pending</span></td>
+                  <td><button class="action-btn">Details</button></td>
+                </tr>
+                <tr>
+                  <td><div class="product-cell"><span class="product-dot p-green"></span>Wireless Keyboard</div></td>
+                  <td>#ORD-8820</td>
+                  <td>$129.00</td>
+                  <td><span class="status-badge delivered">Delivered</span></td>
+                  <td><button class="action-btn">Details</button></td>
+                </tr>
+                <tr>
+                  <td><div class="product-cell"><span class="product-dot p-orange"></span>4K Webcam</div></td>
+                  <td>#ORD-8819</td>
+                  <td>$210.50</td>
+                  <td><span class="status-badge processing">Processing</span></td>
+                  <td><button class="action-btn">Details</button></td>
+                </tr>
+                <tr>
+                  <td><div class="product-cell"><span class="product-dot p-red"></span>Desk Lamp LED</div></td>
+                  <td>#ORD-8818</td>
+                  <td>$45.00</td>
+                  <td><span class="status-badge cancelled">Cancelled</span></td>
+                  <td><button class="action-btn">Details</button></td>
+                </tr>
+                <tr>
+                  <td><div class="product-cell"><span class="product-dot p-purple"></span>Noise-Cancel Headphones</div></td>
+                  <td>#ORD-8817</td>
+                  <td>$349.99</td>
+                  <td><span class="status-badge delivered">Delivered</span></td>
+                  <td><button class="action-btn">Details</button></td>
+                </tr>
+                <tr>
+                  <td><div class="product-cell"><span class="product-dot p-blue"></span>Mechanical Keyboard</div></td>
+                  <td>#ORD-8816</td>
+                  <td>$175.00</td>
+                  <td><span class="status-badge pending">Pending</span></td>
+                  <td><button class="action-btn">Details</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-count">Showing <strong id="visible-count">6</strong> of 6 orders</span>
+            <a href="" class="view-all">View all orders →</a>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT PANEL (widgets only, topbar moved above) -->
+      <div class="right">
+        <!-- RECENT UPDATES -->
+        <div class="recent-update">
+          <h2>Recent Updates</h2>
+          <div class="updates">
+            <div class="update">
+              <div class="avatar-sm" style="background:#e8f4fd;color:#1565c0;">AR</div>
+              <div class="message">
+                <p><b>Ahmad Raza</b> received his order <span class="update-tag delivered">Delivered</span></p>
+                <small>5 min ago</small>
+              </div>
+            </div>
+            <div class="update">
+              <div class="avatar-sm" style="background:#fce4ec;color:#c62828;">SF</div>
+              <div class="message">
+                <p><b>Sara Farooq</b> placed a new order</p>
+                <small>22 min ago</small>
+              </div>
+            </div>
+            <div class="update">
+              <div class="avatar-sm" style="background:#e8f5e9;color:#2e7d32;">MK</div>
+              <div class="message">
+                <p><b>Mohsin Khan</b> left a 5-star review <span class="update-tag review">Review</span></p>
+                <small>1 hr ago</small>
+              </div>
+            </div>
+            <div class="update">
+              <div class="avatar-sm" style="background:#fff3e0;color:#e65100;">ZA</div>
+              <div class="message">
+                <p><b>Zain Ali</b> requested a refund</p>
+                <small>2 hr ago</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SALES ANALYTICS -->
+        <div class="sales_analytics">
+          <h2>Sales Analytics</h2>
+
+          <div class="item">
+            <div class="icon analytics-icon-1">
+              <span class="material-symbols-sharp">shopping_cart</span>
+            </div>
+            <div class="right_text">
+              <div class="info">
+                <h3>Online Orders</h3>
+                <small class="text-muted">Updated 2 hours ago</small>
+              </div>
+              <h5 class="danger">-17%</h5>
+              <h3>3,849</h3>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="icon analytics-icon-2">
+              <span class="material-symbols-sharp">store</span>
+            </div>
+            <div class="right_text">
+              <div class="info">
+                <h3>In-Store Sales</h3>
+                <small class="text-muted">Updated 2 hours ago</small>
+              </div>
+              <h5 class="success">+24%</h5>
+              <h3>1,204</h3>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="icon analytics-icon-3">
+              <span class="material-symbols-sharp">local_shipping</span>
+            </div>
+            <div class="right_text">
+              <div class="info">
+                <h3>Deliveries</h3>
+                <small class="text-muted">Updated 1 hour ago</small>
+              </div>
+              <h5 class="success">+9%</h5>
+              <h3>2,571</h3>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="icon analytics-icon-4">
+              <span class="material-symbols-sharp">assignment_return</span>
+            </div>
+            <div class="right_text">
+              <div class="info">
+                <h3>Returns</h3>
+                <small class="text-muted">Updated 30 min ago</small>
+              </div>
+              <h5 class="danger">+3%</h5>
+              <h3>142</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADD PRODUCT -->
+        <div class="add_product_btn">
+          <span class="material-symbols-sharp">add</span>
+          Add New Product
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
